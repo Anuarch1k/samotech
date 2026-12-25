@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Samotëch: сайты, сервисы и автоматизация на заказ</title>
+<meta name="description" content="Сайты, веб-сервисы, автоматизация бизнеса, интеграции, боты и ИИ-агенты на заказ.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ff4b2b">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Samotëch">
+<meta property="og:title" content="Samotëch: пустите рутину на самотёк">
+<meta property="og:description" content="Сайты, веб-сервисы, автоматизация бизнеса, интеграции, боты и ИИ-агенты на заказ.">
+<meta property="og:image" content="https://anuarch1k.github.io/samotech/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://anuarch1k.github.io/samotech/">
+<link rel="canonical" href="https://anuarch1k.github.io/samotech/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light;--hot:#ff4b2b;--ink:#141210;--pink:#ffd8ce;--pad:max(4vw,16px)}
+.hot{--bg:var(--hot);--fg:var(--ink);--dot:#fff}
+.ink{--bg:var(--ink);--fg:#fff;--dot:var(--hot)}
+.pink{--bg:var(--pink);--fg:var(--ink);--dot:var(--hot)}
+.white{--bg:#fff;--fg:var(--ink);--dot:var(--hot)}
+.hot,.ink,.pink,.white{background:var(--bg);color:var(--fg)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--hot);color:var(--ink);font:400 17px/1.5 Geologica,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+button,input,textarea{font-family:inherit;color:inherit}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{text-wrap:balance;letter-spacing:-.03em;line-height:1.05;font-weight:800}
+h2{font-size:clamp(34px,5.2vw,68px);max-width:16em}
+p{text-wrap:pretty}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--dot);outline-offset:3px}
+.band{padding:clamp(64px,9vw,132px) var(--pad)}
+.in{max-width:1320px;margin:auto}
+.gap{margin-top:clamp(30px,4.5vw,64px)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border:2px solid var(--fg);border-radius:23px;background:none;color:var(--fg);font-size:16px;font-weight:500;line-height:1.2;text-decoration:none;cursor:pointer;transition:transform .15s ease-out,background-color .15s,color .15s}
+.btn:hover,.btn.main{background:var(--fg);color:var(--bg)}
+.btn.main:hover{background:var(--dot);border-color:var(--dot);color:var(--ink)}
+.btn:active{transform:scale(.96)}
+
+/* первый экран */
+.hero{position:relative;height:max(720px,100svh);display:flex;flex-direction:column;overflow:hidden}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:crosshair;z-index:1}
+.hero nav,.hud{position:relative;z-index:2}
+nav{display:flex;align-items:center;gap:26px;padding:18px var(--pad)}
+nav a{text-decoration:none;font-weight:500;padding:10px 0}
+nav a:not(.btn):hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+nav .btn{margin-left:auto;padding:0 20px}
+.say{display:grid;grid-template-columns:auto minmax(0,30em);justify-content:space-between;align-items:end;gap:10px 40px;padding:12px var(--pad) 0}
+h1{font-size:clamp(28px,3.1vw,46px);max-width:11em}
+.word{padding:0 var(--pad);font-size:17vw;font-weight:800;letter-spacing:-.05em;line-height:1.12;white-space:nowrap;user-select:none}
+.word i{display:inline-block;width:0;height:0}
+.hud{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding:14px var(--pad)}
+.hud p{flex:1 1 300px;font-weight:500;line-height:1.35}
+.hud output{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap;margin-right:8px}
+.hud .btn{min-height:44px;padding:0 16px;font-size:15px}
+.hud .go{background:var(--dot);border-color:var(--dot);color:var(--ink)}
+
+/* кейсы: список и одна большая горка */
+.work{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,6vw,96px);align-items:start}
+.list button{display:flex;align-items:center;gap:14px;width:100%;min-height:54px;padding:9px 0;border:0;background:none;text-align:left;font-size:clamp(18px,1.75vw,24px);font-weight:500;line-height:1.2;letter-spacing:-.015em;cursor:pointer;color:#a8a19d;transition:color .15s}
+.list button::before{content:"";flex:none;width:16px;height:16px;border-radius:50%;background:var(--dot);margin-left:-30px;opacity:0;transition:margin .3s cubic-bezier(.3,1.4,.5,1),opacity .2s}
+.list button:hover{color:#fff}
+.list button[aria-expanded=true]{color:#fff;font-weight:700}
+.list button[aria-expanded=true]::before{margin-left:0;opacity:1}
+.stage svg{display:block;width:100%;height:auto;overflow:visible}
+.stage text{font:700 25px Geologica,sans-serif;fill:#fff}
+.firm circle{fill:#fff;transition:fill .25s}
+.firm path{fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity .2s}
+.firm.ok circle{fill:var(--hot)}.firm.ok path{opacity:1}
+.stage h3{font-size:clamp(26px,3vw,42px);margin-top:20px;color:var(--hot)}
+.stage p{margin-top:14px;max-width:36em}
+
+/* агент: письмо, ход работы, результат */
+.lead{margin-top:20px;font-size:19px;max-width:36em}
+.tabs{display:flex;flex-wrap:wrap;gap:10px}
+.tabs .btn[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr) minmax(0,1fr);gap:clamp(20px,3.4vw,52px);margin-top:34px;align-items:center}
+.sheet{background:#fff;padding:26px 26px 30px;min-height:300px;box-shadow:12px 12px 0 #14121018;transform:rotate(-1.6deg)}
+.sheet.out{background:var(--ink);color:#fff;transform:rotate(1.2deg);transition:opacity .35s,transform .45s cubic-bezier(.3,1.3,.5,1)}
+.sheet.out.wait{opacity:.12;transform:rotate(0) translateY(16px)}
+.sheet b{display:block;margin-bottom:14px;font-size:20px;line-height:1.2}
+.sheet p+p{margin-top:12px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px;padding:9px 0;border-top:2px solid currentColor;font-variant-numeric:tabular-nums}
+.bar{display:grid;grid-template-columns:84px minmax(0,1fr) 28px;gap:10px;align-items:center;margin-top:12px}
+.bar i{height:26px;border-radius:13px;background:var(--hot)}
+.ways{list-style:none;margin:0;padding:0}
+.ways li{position:relative;padding:11px 0 11px 42px;font-weight:500;opacity:.38;transition:opacity .3s}
+.ways li::before{content:"";position:absolute;left:4px;top:13px;width:20px;height:20px;border-radius:50%;border:2px solid var(--ink);background:none;transition:background-color .3s,transform .3s cubic-bezier(.3,1.6,.5,1)}
+.ways li:not(:last-child)::after{content:"";position:absolute;left:13px;top:33px;bottom:-13px;width:2px;background:var(--ink)}
+.ways li.on{opacity:1}.ways li.on::before{background:var(--hot);transform:scale(1.15)}
+
+/* калькулятор */
+.calc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:start}
+.calc label{display:flex;justify-content:space-between;gap:16px;font-weight:500}
+.calc label b{font-variant-numeric:tabular-nums}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:44px;margin:0 0 18px;background:linear-gradient(var(--ink),var(--ink)) center/100% 3px no-repeat;cursor:grab}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;border-radius:50%;background:var(--hot);border:0}
+input[type=range]::-moz-range-thumb{width:32px;height:32px;border-radius:50%;background:var(--hot);border:0}
+.sum{font-size:clamp(88px,13vw,190px);font-weight:800;line-height:.9;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
+.sum+p{font-weight:700;font-size:22px;margin:10px 0 6px}
+.dots{display:grid;grid-template-columns:repeat(auto-fill,minmax(18px,1fr));gap:6px}
+.dots i{aspect-ratio:1;border-radius:50%;background:var(--ink);opacity:.2;transform:scale(.3);transition:background-color .2s,transform .25s,opacity .2s}
+.dots i.on{background:var(--hot);opacity:1;transform:none}
+.note{font-size:15px;margin-top:16px}
+
+/* услуги: шарик катится по строке */
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,5vw,80px)}
+.pick label{position:relative;display:flex;flex-direction:column;padding:32px 0 50px;border-bottom:4px solid var(--fg);cursor:pointer}
+.pick h3{font-size:clamp(25px,2.9vw,40px);padding-right:110px}
+.pick span{margin-top:12px;max-width:34em;margin-bottom:auto}
+.pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pick label:has(:focus-visible){outline:3px solid #fff;outline-offset:4px}
+.pick s{position:absolute;left:0;bottom:0;width:30px;height:30px;border-radius:50%;background:var(--dot);transition:left .75s cubic-bezier(.5,0,.25,1)}
+.pick label:hover s{left:22px}
+.pick label input:checked~s{left:calc(100% - 30px)}
+.pick em{position:absolute;right:0;top:38px;font-style:normal;font-weight:700}
+.pick em::after{content:"Добавить"}
+.pick input:checked~em::after{content:"В заявке"}
+
+/* шаги-лестница */
+.stairs{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:90px}
+.stairs>div{border-top:5px solid var(--fg);padding:20px 24px 0 0}
+.stairs>div:nth-child(2){margin-top:70px}.stairs>div:nth-child(3){margin-top:140px}.stairs>div:nth-child(4){margin-top:210px}
+.stairs h3{font-size:clamp(22px,2.2vw,30px)}
+.stairs p{margin-top:12px}
+.stairs>i{position:absolute;left:0;top:0;width:44px;height:44px;border-radius:50%;background:var(--dot)}
+
+/* заявка */
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,80px)}
+.form label{display:block;font-weight:700;margin-bottom:8px}
+.form textarea,.form input{width:100%;border:0;border-bottom:4px solid #fff;border-radius:0;background:#2a2623;color:#fff;font-size:18px;line-height:1.5;padding:14px 16px;margin-bottom:24px}
+.form ::placeholder{color:#b3aba6}
+.form textarea{min-height:160px;resize:vertical;display:block}
+.slip{--fg:var(--ink);--bg:#fff;background:#fff;color:var(--ink);padding:28px;display:flex;flex-direction:column;gap:20px;transform:rotate(1.2deg)}
+.slip pre{margin:0;font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;flex:1}
+.slip div{display:flex;flex-wrap:wrap;gap:10px}
+footer{padding:26px var(--pad) 0;overflow:hidden}
+footer div{font-size:19.5vw;font-weight:800;letter-spacing:-.05em;line-height:1;white-space:nowrap;margin-bottom:-.16em}
+
+@media(max-width:860px){
+  nav{padding:12px var(--pad)}
+  nav a:not(.btn):not(:first-child){display:none}
+  .say{grid-template-columns:minmax(0,1fr);padding-top:4px}
+  .say p{font-size:16px;line-height:1.4}
+  .hero{height:max(740px,100svh)}
+  .hud p,.hud output{flex:1 1 100%}
+  .hud .btn{padding:0 14px}
+  .work,.demo,.calc,.pick,.form{grid-template-columns:minmax(0,1fr)}
+  .stage{padding:18px 0 34px}
+  .sheet{min-height:0}
+  .stairs{grid-template-columns:minmax(0,1fr);gap:34px;margin-top:44px}
+  .stairs>div:nth-child(n){margin-top:0}
+  .stairs>div:nth-child(2){margin-left:7%}.stairs>div:nth-child(3){margin-left:14%}.stairs>div:nth-child(4){margin-left:21%}
+  .stairs>i{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="hero hot" id="top">
+  <canvas id="game" role="img" aria-label="Игра: глаза буквы ë падают шариками. Нарисуйте линию, чтобы они докатились до цели. Кнопка «Собрать за меня» решает её без рисования."></canvas>
+  <nav aria-label="Основная">
+    <a href="#work">Кейсы</a><a href="#agents">ИИ-агенты</a><a href="#services">Услуги</a><a href="#steps">Как работаем</a>
+    <a class="btn main" href="#ask">Обсудить задачу</a>
+  </nav>
+  <div class="say">
+    <h1>Пустите рутину на самотёк</h1>
+    <p>Делаем сайты и сервисы, связываем программы между собой и автоматизируем бизнес целиком: от заявки до отчёта.</p>
+  </div>
+  <div class="word" id="word" role="img" aria-label="Samotëch"><span id="fit">Samot<span id="yo">e</span>ch<i id="base"></i></span></div>
+  <div class="hud ink">
+    <p id="hint" aria-live="polite"></p>
+    <output id="score" aria-live="off"></output>
+    <button class="btn" id="sound" type="button" aria-pressed="false" aria-label="Звук">Звук</button>
+    <button class="btn" id="wipe" type="button">Стереть</button>
+    <button class="btn go" id="solve" type="button">Собрать за меня</button>
+  </div>
+</header>
+
+<main>
+<section class="band ink" id="work" style="padding-top:clamp(56px,7vw,100px)"><div class="in">
+  <h2>Что мы уже автоматизировали</h2>
+  <div class="work gap" id="workbox">
+    <div class="list" id="list"></div>
+    <div class="stage" id="stage" aria-live="polite">
+      <svg viewBox="0 0 600 400" role="img" id="scene">
+        <g id="art" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"></g>
+        <g id="run"></g><g id="front"></g>
+      </svg>
+      <h3 id="cr"></h3><p id="cd"></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band pink" id="agents"><div class="in">
+  <h2>Посмотрите, как работает ИИ-агент</h2>
+  <p class="lead">Выберите задачу. Это демонстрация на вымышленных данных, а не выполненный проект: настоящего агента настраиваем под ваши программы и правила.</p>
+  <div class="tabs gap" id="tabs"></div>
+  <div class="demo">
+    <div class="sheet" id="din"></div>
+    <ol class="ways" id="ways"></ol>
+    <div class="sheet out" id="dout"></div>
+  </div>
+</div></section>
+
+<section class="band white" id="cost"><div class="in">
+  <h2>Сколько времени съедает одна ручная операция</h2>
+  <div class="calc gap">
+    <div>
+      <label for="ops">Повторов в день <b id="opsv"></b></label>
+      <input type="range" id="ops" min="1" max="60" value="25">
+      <label for="mins">Минут на один раз <b id="minsv"></b></label>
+      <input type="range" id="mins" min="1" max="20" value="8">
+      <p class="sum" id="sum"></p>
+      <p id="sumt"></p>
+      <p id="days"></p>
+    </div>
+    <div>
+      <div class="dots" id="dots" aria-hidden="true"></div>
+      <p class="note">Один шарик равен одному часу. В месяце считаем 21 рабочий день.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band hot" id="services"><div class="in">
+  <h2>Выберите, что нужно собрать</h2>
+  <div class="pick gap" id="pick" style="margin-top:clamp(12px,2vw,28px)">
+    <label><h3>Сайты и веб-сервисы</h3><span>Лендинги, корпоративные сайты, личные кабинеты, админки. Язык и технологии выбираем под задачу, а не наоборот.</span><input type="checkbox" id="s1" value="Сайт или веб-сервис"><em></em><s></s></label>
+    <label><h3>Автоматизация под ключ</h3><span>Берём процесс целиком: приём заявок, документы, расчёты, отчётность. Убираем ручной ввод и лишние шаги.</span><input type="checkbox" id="s2" value="Автоматизация под ключ"><em></em><s></s></label>
+    <label><h3>Интеграции</h3><span>Сайт, CRM, телефония, склад, ЭДО и бухгалтерия обмениваются данными сами: REST, SOAP, очереди, веб-сервисы.</span><input type="checkbox" id="s3" value="Интеграции"><em></em><s></s></label>
+    <label><h3>Боты и уведомления</h3><span>Telegram-боты для заказов, статусов и согласований. С панелью управления, если она нужна.</span><input type="checkbox" id="s4" value="Бот или уведомления"><em></em><s></s></label>
+    <label><h3>ИИ в рабочих процессах</h3><span>ИИ-агенты с доступом к вашим инструментам через MCP, расшифровка звонков, разбор документов и обращений.</span><input type="checkbox" id="s5" value="ИИ в рабочих процессах"><em></em><s></s></label>
+    <label><h3>1С и учёт</h3><span>Доработки, отчёты, обмены и ускорение тяжёлых запросов в УТ, ERP, Бухгалтерии, ЗУП, УНФ и Документообороте.</span><input type="checkbox" id="s6" value="1С и учёт"><em></em><s></s></label>
+  </div>
+</div></section>
+
+<section class="band white" id="steps"><div class="in">
+  <h2>От разговора до запуска четыре шага</h2>
+  <div class="stairs" id="stairs">
+    <div><h3>Разбираем процесс</h3><p>Смотрим, кто, что и куда переносит руками. Находим место, где теряется больше всего времени.</p></div>
+    <div><h3>Рисуем схему</h3><p>До начала разработки согласуем состав работ, срок, бюджет и критерии приёмки.</p></div>
+    <div><h3>Собираем частями</h3><p>Каждую готовую часть показываем отдельно, чтобы правки не копились к концу.</p></div>
+    <div><h3>Запускаем</h3><p>Переносим в работу, обучаем людей, передаём документацию. Дальше поддержка по договорённости.</p></div>
+    <i id="hop"></i>
+  </div>
+</div></section>
+
+<section class="band ink" id="ask"><div class="in">
+  <h2>Расскажите, что хочется больше не делать руками</h2>
+  <div class="form gap">
+    <div>
+      <label for="task">Задача своими словами</label>
+      <textarea id="task" placeholder="Например: менеджер переносит заказы с сайта в учётную систему вручную"></textarea>
+      <label for="who">Как к вам обращаться</label>
+      <input id="who" autocomplete="off" placeholder="Имя и компания">
+    </div>
+    <div class="slip">
+      <pre id="brief"></pre>
+      <div id="send"><button class="btn main" id="copy" type="button">Скопировать заявку</button></div>
+      <span id="sendnote" aria-live="polite">Скопируйте текст и вставьте его в чат в Telegram.</span>
+    </div>
+  </div>
+</div></section>
+</main>
+<footer class="hot"><span>Сайты, сервисы и автоматизация на заказ</span><div aria-hidden="true">Samotëch</div></footer>
+
+<script>
+{
+/* ===== КОНТАКТЫ: пустая строка убирает кнопку ===== */
+const CONTACTS = {
+  telegram: 'anuarch1kkk',   // ник без @
+  email: ''
+};
+/* ===== КЕЙСЫ: название, текст, этапы, итог, сцена из SCENES ===== */
+const CASES = [
+  ['ИИ-агенты с доступом к инструментам', 'Прикладной проект. Спроектировали и разработали MCP-серверы и собственные навыки, через которые агент работает с внешними программами.', ['ИИ-агент', 'MCP-сервер', 'Рабочие инструменты'], 'Сценарии выполняет агент, а не человек', 'fan'],
+  ['ИИ-анализ архитектуры и данных', 'Корпоративная учётная система. Подключили ИИ-агента через MCP-сервер: он изучает устройство системы, структуру данных и накопленные доработки.', ['Код', 'Данные', 'Доработки', 'ИИ-агент', 'Разбор системы'], 'Готовая основа для оценки и планирования доработок', 'merge'],
+  ['Оценка качества звонков', 'Торговая компания. Скрипт расшифровывает разговоры техподдержки, анализирует текст и передаёт результат в учётную систему.', ['Запись звонка', 'Расшифровка', 'Анализ текста', 'Учётная система'], 'Меньше ручной проверки записей разговоров', 'wave'],
+  ['Налоговая отчётность без ручного ввода', 'Финтех-сервис. Модуль на Node.js сам собирает данные и формирует XML-отчётность 2-НДФЛ.', ['База сервиса', 'Готовый XML'], 'Минуты вместо нескольких дней', 'slide'],
+  ['Заказы через Telegram', 'Заказной проект. Бот принимает заказы, сервис на PostgreSQL ведёт учёт, а сотрудники работают в веб-панели на Vue.js.', ['Telegram-бот', 'Сервис заказов', 'Веб-панель'], 'Приём и учёт заказов в одной системе', 'stairs'],
+  ['Центр обработки звонков', 'Торговая компания. Веб-приложение на Python и JavaScript связало телефонию и сервис-деск.', ['Телефония', 'Веб-приложение', 'Сервис-деск'], 'Техподдержке стало проще работать, её показатели выросли', 'pipe'],
+  ['Новые займы сразу у инвесторов', 'Финтех-сервис. Инвестор подписывается на заёмщика и получает статусы новых займов в Telegram.', ['Новый заём', 'Подписки', 'Инвесторы в Telegram'], 'Уведомления уходят без участия менеджера', 'pegs'],
+  ['Перевыпуск кодов маркировки', 'Розничная сеть. Проверка кодов, данные о товаре и выпуск новых кодов без ручной работы техподдержки. Ошибки собираются в отдельный журнал.', ['Старый код', 'API «Честного знака»', 'Новый код'], 'На 75% меньше времени', 'loop'],
+  ['Подписание между своими компаниями', 'Розничная сеть, 7 внутренних компаний. Входящие и исходящие документы между ними подписываются автоматически.', ['Автоматический документооборот'], 'Ручного подписания внутренних перемещений больше нет', 'ring']
+];
+/* ===== ДЕМО АГЕНТА: вымышленные данные ===== */
+const bar = (n, v, m) => `<div class="bar"><span>${n}</span><i style="width:${v / m * 100}%"></i><span>${v}</span></div>`;
+const DEMO = [
+  ['Разобрать заявку', '<b>Письмо от клиента</b><p>Добрый день! Нужны 40 стульев в офис до 15 февраля. Сколько выйдет с доставкой?</p><p>Ирина</p>',
+    ['Прочитал письмо', 'Завёл карточку в CRM', 'Заметил, что нет адреса', 'Подготовил ответ'],
+    '<b>Черновик ответа</b><p>Ирина, здравствуйте! Записал: 40 стульев, нужны до 15 февраля.</p><p>Подскажите адрес доставки, и пришлём точную сумму.</p><p>Менеджеру осталось проверить и отправить.</p>'],
+  ['Сверить накладную', '<b>Накладная от поставщика</b><div class="row"><span>Бумага А4</span><span>50</span><span>пачек</span></div><div class="row"><span>Картридж</span><span>4</span><span>штуки</span></div><div class="row"><span>Папка</span><span>30</span><span>штук</span></div>',
+    ['Распознал позиции', 'Нашёл заказ в системе', 'Сравнил количество', 'Отметил расхождение'],
+    '<b>Одно расхождение</b><p>Картриджей пришло 4, а в заказе 5.</p><p>Бумага и папки совпадают.</p><p>Бухгалтеру осталось разобрать одну строку вместо всей накладной.</p>'],
+  ['Ответить по данным', '<b>Вопрос в рабочем чате</b><p>Какие товары чаще всего возвращали в ноябре?</p>',
+    ['Понял вопрос', 'Составил запрос к базе', 'Проверил доступ: только чтение', 'Посчитал возвраты'],
+    '<b>Чаще всего возвращали куртки</b>' + bar('Куртки', 18, 18) + bar('Обувь', 11, 18) + bar('Сумки', 4, 18)]
+];
+
+const $ = id => document.getElementById(id);
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const narrow = matchMedia('(max-width:860px)');
+const plural = (n, a, b, c) => { const d = n % 10, h = n % 100; return d === 1 && h !== 11 ? a : d > 1 && d < 5 && (h < 12 || h > 14) ? b : c; };
+
+/* ---------- кейсы ---------- */
+$('list').innerHTML = CASES.map(c => `<button type="button" aria-controls="stage">${c[0]}</button>`).join('');
+const caseBtns = [...$('list').children];
+let current = 0, runT = 0, scene = null;
+
+/* ---------- сцены кейсов ----------
+   paths: пути центра шарика; шарики идут по ним по очереди. Рельс строится сам: смещение пути на радиус. */
+const BR = 14, SVG = 'http://www.w3.org/2000/svg';
+const mk = d => { const e = document.createElementNS(SVG, 'path'); e.setAttribute('d', d); return e; };
+const railOf = (d, side = 1) => {
+  const e = mk(d), n = e.getTotalLength(), pts = [];
+  for (let k = 0; k <= 160; k++) {
+    const a = e.getPointAtLength(Math.max(0, k / 160 * n - .5)), b = e.getPointAtLength(Math.min(n, k / 160 * n + .5));
+    const dx = b.x - a.x, dy = b.y - a.y, m = Math.hypot(dx, dy) || 1, o = side * (BR + 3.5);
+    pts.push(((a.x + b.x) / 2 - dy / m * o).toFixed(1) + ',' + ((a.y + b.y) / 2 + dx / m * o).toFixed(1));
+  }
+  return `<path d="M${pts.join('L')}"/>`;
+};
+const line = d => `<path d="${d}"/>`, wire = d => `<path d="${d}" stroke-width="3" stroke-dasharray="1 11"/>`;
+const txt = (t, x, y, a = 'start') => `<text x="${x}" y="${y}" text-anchor="${a}">${t}</text>`;
+const box = (t, x, y, w) => `<rect x="${x - w / 2}" y="${y}" width="${w}" height="52" rx="8" fill="#fff"/><text x="${x}" y="${y + 35}" text-anchor="middle" style="fill:#141210">${t}</text>`;
+const SCENES = {
+  /* один агент, три инструмента: развилка */
+  fan(n) {
+    const start = 'M30,62 L225,92 C290,102 300,112 300,170', ends = [90, 300, 510];
+    return { art: railOf('M30,62 L225,92') + ends.map(x => wire(`M300,210 C300,270 ${x},225 ${x},312`) + line(`M${x - 34},300V340H${x + 34}V300`)).join(''),
+      front: txt(n[0], 34, 134) + box(n[1], 300, 160, 190) + txt(n[2], 300, 385, 'middle'),
+      paths: ends.map(x => start + ` L300,210 C300,270 ${x},225 ${x},321`), n: 3, gap: .95, dur: 2.7 };
+  },
+  /* три источника сходятся в один разбор */
+  merge(n) {
+    const xs = [70, 300, 530], out = 'M300,262 L570,306';
+    return { art: xs.map(x => wire(`M${x},52 C${x},130 300,80 300,170`)).join('') + railOf('M285,260 L570,306'),
+      front: txt(n[0], xs[0], 34, 'middle') + txt(n[1], xs[1], 34, 'middle') + txt(n[2], xs[2], 34, 'middle') + box(n[3], 300, 150, 170) + txt(n[4], 570, 370, 'end'),
+      paths: xs.map(x => `M${x},56 C${x},130 300,80 300,170 L300,262 ` + out.slice(9)), n: 4, gap: .75, dur: 2.9 };
+  },
+  /* звуковая волна затухает и становится ровной строкой */
+  wave(n) {
+    let d = '';
+    for (let x = 24; x <= 584; x += 4) d += (d ? 'L' : 'M') + x + ',' + (112 + x * .25 - Math.cos((x - 24) / 27) * 42 * Math.max(0, 1 - x / 480)).toFixed(1);
+    return { art: railOf(d), front: txt(n[0], 20, 244) + txt(n[1], 190, 84) + txt(n[2], 260, 284) + txt(n[3], 584, 172, 'end'), paths: [d], n: 3, gap: 1.5, dur: 4.4 };
+  },
+  /* два этапа и очень быстрый спуск */
+  slide(n) {
+    const d = 'M52,24 C60,250 170,318 330,318 L580,318';
+    return { art: railOf(d), front: txt(n[0], 104, 52) + txt(n[1], 580, 382, 'end') + '<g stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".55"><path d="M210,176H330M250,206H400M300,236H440"/></g>',
+      paths: [d], n: 4, gap: .5, dur: 1.15, ease: u => u ** 1.6 };
+  },
+  /* ступени: шарик спрыгивает с одной на другую */
+  stairs(n) {
+    return { art: line('M22,92H190M216,192H386M412,292H586'), front: txt(n[0], 22, 130) + txt(n[1], 216, 230) + txt(n[2], 412, 330),
+      paths: ['M16,74.5 L186,74.5 C214,74.5 226,110 232,174.5 Q252,136 272,174.5 L382,174.5 C410,174.5 422,210 428,274.5 Q448,236 468,274.5 L596,274.5'], n: 3, gap: 1.25, dur: 3.7 };
+  },
+  /* связь в обе стороны: шарик ходит туда и обратно */
+  pipe(n) {
+    const d = 'M52,40 C52,370 548,370 548,40';
+    return { art: railOf(d), front: txt(n[0], 96, 62) + txt(n[2], 504, 62, 'end') + txt(n[1], 300, 356, 'middle'), paths: [d], n: 2, swing: 3.4 };
+  },
+  /* один заём разлетается по подписчикам */
+  pegs(n) {
+    const rows = [[300], [250, 350], [200, 300, 400]], paths = [];
+    for (const m of [5, 0, 3, 6, 1, 7, 2, 4]) {
+      let x = 300, d = 'M300,48 L300,76';
+      for (let k = 0; k < 3; k++) { const to = x + (m >> k & 1 ? 50 : -50); d += ` Q${(x + to) / 2 + (to - x) * .2},${58 + k * 62} ${to},${k < 2 ? 138 + k * 62 : 326}`; x = to; }
+      paths.push(d);
+    }
+    return { art: line('M100,284V344H500V284M200,284V344M300,284V344M400,284V344'),
+      front: rows.map((q, k) => q.map(x => `<circle cx="${x}" cy="${97 + k * 62}" r="6.5" fill="#fff"/>`).join('')).join('') + txt(n[0], 300, 26, 'middle') + txt(n[1], 30, 170) + txt(n[2], 300, 388, 'middle'),
+      paths, n: 5, gap: .5, dur: 2.2 };
+  },
+  /* мёртвая петля: входит старый код, выходит новый */
+  loop(n) {
+    const d = 'M24,86 C150,96 190,304 330,304 A84,84 0 1 0 329,304 L584,304';
+    return { art: railOf(d), front: txt(n[0], 24, 58) + txt(n[1], 330, 92, 'middle') + txt(n[2], 584, 370, 'end'), paths: [d], n: 3, gap: 1.2, dur: 3.3, tint: u => u < .5 ? '#fff' : '#ff4b2b' };
+  },
+  /* кольцо из 7 компаний: документ летит от любой к любой, у получателя загорается галочка */
+  ring(n) {
+    const at = Array.from({ length: 7 }, (_, k) => { const a = (k / 7 - .25) * Math.PI * 2; return [300 + Math.cos(a) * 225, 172 + Math.sin(a) * 136].map(v => +v.toFixed(1)); });
+    const arc = (a, b) => `M${at[a]} Q300,172 ${at[b]}`, all = [];
+    for (let a = 0; a < 7; a++) for (let b = a + 1; b < 7; b++) all.push(`<path d="${arc(a, b)}" stroke-width="2" opacity=".28"/>`);
+    const trips = [[0, 3], [5, 1], [2, 6], [4, 0], [6, 3], [1, 4], [3, 5], [0, 2]];
+    return { art: all.join(''),
+      front: at.map(([x, y]) => `<g class="firm" transform="translate(${x} ${y})"><circle r="27"/><path d="M-11,1L-3,9L12,-8"/></g>`).join('') + txt(n[0], 300, 384, 'middle'),
+      paths: trips.map(t => arc(...t)), to: trips.map(t => t[1]), n: 4, gap: .8, dur: 1.5, ease: u => u * u * (3 - 2 * u) };
+  }
+};
+function setScene(name, n) {
+  scene = SCENES[name](n);
+  $('art').innerHTML = scene.art; $('front').innerHTML = scene.front;
+  $('scene').setAttribute('aria-label', 'Этапы: ' + n.join(', '));
+  scene.p = (scene.paths || []).map(d => { const e = mk(d); return [e, e.getTotalLength()]; });
+  $('run').innerHTML = Array.from({ length: scene.n }, () => `<circle r="${BR}" fill="#ff4b2b"/>`).join('');
+  scene.balls = [...$('run').querySelectorAll('circle')]; scene.firms = [...$('front').querySelectorAll('.firm')];
+  roll(calm ? 1.9 : 0);
+}
+function show(i) {
+  current = i; runT = 0;
+  caseBtns.forEach((b, k) => b.setAttribute('aria-expanded', k === i));
+  const [, d, n, res, sc] = CASES[i];
+  setScene(sc, n);
+  $('cr').textContent = res; $('cd').textContent = d;
+  /* на телефоне горка раскрывается прямо под выбранной строкой */
+  if (narrow.matches) caseBtns[i].after($('stage')); else $('workbox').append($('stage'));
+}
+caseBtns.forEach((b, i) => { b.onclick = () => show(i); });
+narrow.addEventListener('change', () => show(current));
+function roll(dt) {
+  runT += dt;
+  const c = scene, lit = new Set();
+  c.balls.forEach((b, k) => {
+    let p, o = 1;
+    if (c.swing) {
+      const [e, n] = c.p[0]; p = e.getPointAtLength((.5 - .47 * Math.cos((runT / c.swing + k * .5) * Math.PI * 2 + k * .9)) * n);
+    } else {
+      const t = runT - k * c.gap, cyc = Math.max(c.n * c.gap, c.dur), turn = Math.floor(t / cyc), u = (t - turn * cyc) / c.dur;
+      const way = (Math.max(0, turn) * c.n + k) % c.p.length;
+      if (c.to && u > .96) lit.add(c.to[way]);
+      const [e, n] = c.p[way], v = Math.max(0, Math.min(1, u));
+      p = e.getPointAtLength((c.ease ? c.ease(v) : v) * n);
+      o = t < 0 || u > 1 ? 0 : Math.min(1, u * 12, (1 - u) * 12);
+      if (c.tint) b.setAttribute('fill', c.tint(v));
+    }
+    b.setAttribute('cx', p.x); b.setAttribute('cy', p.y); b.style.opacity = o;
+  });
+  c.firms.forEach((f, k) => f.classList.toggle('ok', lit.has(k)));
+}
+show(0);
+
+/* ---------- демо агента ---------- */
+$('tabs').innerHTML = DEMO.map(d => `<button class="btn" type="button">${d[0]}</button>`).join('');
+const tabs = [...$('tabs').children];
+let timers = [];
+function demo(i, still) {
+  timers.forEach(clearTimeout); timers = [];
+  tabs.forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+  const [, a, ways, z] = DEMO[i];
+  $('din').innerHTML = a; $('dout').innerHTML = z;
+  $('ways').innerHTML = ways.map(w => `<li>${w}</li>`).join('');
+  const li = [...$('ways').children];
+  if (still || calm) { li.forEach(l => l.classList.add('on')); $('dout').classList.remove('wait'); return; }
+  $('dout').classList.add('wait');
+  li.forEach((l, k) => timers.push(setTimeout(() => l.classList.add('on'), 450 + k * 650)));
+  timers.push(setTimeout(() => $('dout').classList.remove('wait'), 500 + li.length * 650));
+}
+tabs.forEach((b, i) => { b.onclick = () => demo(i); });
+demo(0, true);
+
+/* ---------- калькулятор и заявка ---------- */
+$('dots').innerHTML = '<i></i>'.repeat(420);
+const dots = [...$('dots').children];
+const boxes = [...document.querySelectorAll('#pick input')];
+let touched = false;
+function update() {
+  const ops = +$('ops').value, mins = +$('mins').value, h = Math.round(ops * mins * 21 / 60);
+  $('opsv').textContent = ops; $('minsv').textContent = mins;
+  $('sum').textContent = h;
+  $('sumt').textContent = plural(h, 'час', 'часа', 'часов') + ' в месяц';
+  $('days').textContent = 'Рабочих дней по восемь часов: ' + (h / 8).toLocaleString('ru', { maximumFractionDigits: 1 });
+  dots.forEach((d, i) => d.classList.toggle('on', i < h));
+  const s = boxes.filter(b => b.checked).map(b => b.value);
+  const out = ['Здравствуйте!', 'Что нужно: ' + (s.length ? s.join(', ') : 'пока не знаю, нужен совет')];
+  if (touched) out.push(`Сейчас уходит: ${h} ч в месяц (${ops} × ${mins} мин в день)`);
+  if ($('task').value.trim()) out.push('Задача: ' + $('task').value.trim());
+  if ($('who').value.trim()) out.push('Меня зовут: ' + $('who').value.trim());
+  $('brief').textContent = out.join('\n\n');
+}
+document.addEventListener('input', e => { if (e.target.type === 'range') touched = true; update(); });
+document.addEventListener('change', update);
+update();
+
+const link = (text, href) => { const a = document.createElement('a'); a.className = 'btn'; a.textContent = text; a.href = href; $('send').append(a); return a; };
+if (CONTACTS.telegram) { const a = link('Telegram: @' + CONTACTS.telegram, 'https://t.me/' + CONTACTS.telegram); a.target = '_blank'; a.rel = 'noopener'; }
+if (CONTACTS.email) { const m = link(CONTACTS.email, '#'); m.onclick = () => { m.href = `mailto:${CONTACTS.email}?subject=${encodeURIComponent('Заявка с сайта')}&body=${encodeURIComponent($('brief').textContent)}`; }; }
+$('copy').onclick = async () => {
+  try { await navigator.clipboard.writeText($('brief').textContent); $('sendnote').textContent = 'Скопировано. Осталось вставить в чат.'; }
+  catch { getSelection().selectAllChildren($('brief')); $('sendnote').textContent = 'Текст выделен, скопируйте его.'; }
+};
+
+/* ---------- шарик на лестнице ---------- */
+function hop() {
+  const box = $('stairs'), r = box.getBoundingClientRect(), st = [...box.children].slice(0, 4);
+  const p = Math.max(0, Math.min(1, (innerHeight * .8 - r.top) / (innerHeight * .75)));
+  const t = calm ? 3 : p * 3, i = Math.min(2, Math.floor(t)), f = t - i;
+  const a = st[i], b = st[i + 1], u = Math.max(0, (f - .45) / .55);
+  const x = a.offsetLeft + (b.offsetLeft - a.offsetLeft) * f + 10;
+  const y = a.offsetTop + (b.offsetTop - a.offsetTop) * u * u - Math.sin(u * Math.PI) * 26 - 44;
+  $('hop').style.transform = `translate(${x}px,${y}px)`;
+}
+addEventListener('scroll', hop, { passive: true });
+
+/* ---------- игра: глаза буквы ë падают шариками ---------- */
+const cv = $('game'), g = cv.getContext('2d'), hero = $('top');
+const INK = '#141210', HOT = '#ff4b2b', NEED = 7;
+/* точки: доля ширины, доля высоты поля под логотипом */
+const LEVELS = [
+  { to: 'CRM', bin: .88, say: 'Заявки не доходят до CRM. Дорисуйте линию, чтобы шарики докатились.',
+    start: [[.76, .16], [.56, .34]], path: [[.3, .34], [.34, .52]] },
+  { to: 'Склад', bin: .16, wall: [.42, .5], block: 'Согласование', say: 'Оплата упирается в согласование. Проведите линию над ним.',
+    path: [[.76, .12], [.4, .36]] },
+  { to: 'Чат', bin: .16, spin: [.42, .32], block: 'Excel', say: 'Отчёты застревают в Excel. Проведите линию под ним.',
+    path: [[.76, .36], [.42, .62]] }
+];
+let W = 0, H = 0, T = 0, R = 12, src = [], lv = 0, lines = [], draw = null, balls = [], ok = 0, lost = 0, won = false;
+let clock = 0, spawn = .6, turn = 0, bump = 0, seen = true, running = !calm, audio = null, helped = false;
+
+const X = v => v * W, Y = v => T + v * (H - T);
+const pt = ([x, y]) => ({ x: X(x), y: Y(y) });
+const L = () => LEVELS[lv];
+const side = () => L().bin > .5 ? 1 : -1;               // с какой стороны приёмника высокий борт
+const binW = () => Math.max(76, R * 6.4);
+const barR = () => Math.min(56, (H - T) * .13, W * .09);
+const route = () => [...L().path.map(pt), { x: X(L().bin) - side() * (binW() / 2 + 6), y: H - 82 }];
+
+function size() {
+  const r = hero.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1);
+  const w = r.width, h = r.height - document.querySelector('.hud').offsetHeight, word = $('word');
+  /* логотип ровно во всю ширину */
+  word.style.fontSize = '100px';
+  const pad = parseFloat(getComputedStyle(word).paddingLeft), fs = Math.min((w - pad * 2) / $('fit').offsetWidth * 100, innerHeight * .4);
+  word.style.fontSize = fs + 'px';
+    const e = $('yo').getBoundingClientRect(), base = $('base').getBoundingClientRect().bottom - r.top;
+  R = Math.max(7.5, Math.min(23, fs * .078));
+  const cx = e.left - r.left + e.width / 2 - fs * .025, cy = base - fs * .37;   // шарики сидят на букве e как глаза
+  src = [-1, 1].map(s => ({ x: cx + s * R * 1.42, y: cy, at: -9 }));
+  const t = base;
+  if (W && (w !== W || h !== H || t !== T)) for (const l of lines) for (const p of l) { p.x *= w / W; p.y = t + (p.y - T) / (H - T) * (h - t); }
+  W = w; H = h; T = t;
+  cv.width = r.width * d; cv.height = r.height * d; g.setTransform(d, 0, 0, d, 0, 0);
+  hop(); render();
+}
+function level(n) {
+  lv = n; balls = []; ok = lost = 0; won = false; spawn = .3; helped = false;
+  lines = L().start ? [L().start.map(pt)] : [];
+  hud();
+}
+const put = (id, s) => { if ($(id).textContent !== s) $(id).textContent = s; };
+function hud() {
+  put('hint', won ? (lv < 2 ? 'Процесс собран, дальше он идёт сам.' : 'Все три процесса собраны. Теперь можно ваш.') : L().say);
+  put('score', `Дошло ${ok}, потерялось ${lost}`);
+  put('solve', won ? (lv < 2 ? 'Следующий процесс' : 'Обсудить свой') : 'Собрать за меня');
+}
+function spinner() {
+  const c = pt(L().spin), n = barR(), a = clock * 1.6, dx = Math.cos(a) * n, dy = Math.sin(a) * n;
+  return [{ x: c.x - dx, y: c.y - dy }, { x: c.x + dx, y: c.y + dy }];
+}
+/* стенки приёмника: дальняя выше ближней */
+const walls = () => [-1, 1].map(s => { const x = X(L().bin) + s * binW() / 2; return [{ x, y: H - 62 - (s === side() ? 50 : 0) }, { x, y: H }]; });
+function solids() {
+  const s = [];
+  for (const l of draw ? [...lines, draw] : lines) for (let i = 1; i < l.length; i++) s.push([l[i - 1], l[i], 3.5]);
+  for (const [a, b] of walls()) s.push([a, b, 3.5]);
+  if (L().wall) { const x = X(L().wall[0]); s.push([{ x, y: Y(L().wall[1]) }, { x, y: H }, 8]); }
+  if (L().spin) s.push([...spinner(), 8]);
+  return s;
+}
+function ping(x, v) {
+  if (!audio || v < 130) return;
+  const o = audio.createOscillator(), a = audio.createGain(), t = audio.currentTime;
+  const i = Math.max(0, Math.min(7, Math.floor(x / W * 8)));
+  o.frequency.value = 262 * 2 ** ([0, 2, 4, 7, 9, 12, 14, 16][i] / 12);
+  a.gain.setValueAtTime(Math.min(.09, v / 7000), t); a.gain.exponentialRampToValueAtTime(.0001, t + .35);
+  o.connect(a).connect(audio.destination); o.start(t); o.stop(t + .36);
+}
+function step(dt) {
+  clock += dt; spawn -= dt; bump = Math.max(0, bump - dt * 4);
+  const bx = X(L().bin), bw = binW() / 2, seg = solids();
+  if (spawn <= 0) { spawn = .85; const p = src[turn ^= 1]; p.at = clock; balls.push({ x: p.x, y: p.y, vx: 0, vy: 0, age: 0 }); }
+  for (const b of balls) {
+    b.age += dt; b.vy += 1150 * dt; b.x += b.vx * dt; b.y += b.vy * dt; 
+    for (const [m, n, th] of seg) {
+      const dx = n.x - m.x, dy = n.y - m.y, q = dx * dx + dy * dy || 1;
+      const u = Math.max(0, Math.min(1, ((b.x - m.x) * dx + (b.y - m.y) * dy) / q));
+      let nx = b.x - m.x - dx * u, ny = b.y - m.y - dy * u; const d = Math.hypot(nx, ny) || .01;
+      if (d >= R + th) continue;
+      nx /= d; ny /= d; b.x += nx * (R + th - d); b.y += ny * (R + th - d);
+      const v = b.vx * nx + b.vy * ny;
+      if (v < 0) { const k = v < -90 ? 1.28 : 1; b.vx -= k * v * nx; b.vy -= k * v * ny; ping(b.x, -v); }
+      /* трение качения: шарик не разгоняется быстрее, чем успеет упасть в приёмник */
+      const sp = Math.hypot(b.vx, b.vy); if (sp > 330) { const k = 1 - Math.min(.5, dt * 9) * (1 - 330 / sp); b.vx *= k; b.vy *= k; }
+    }
+    if (b.y > H - 34 && Math.abs(b.x - bx) < bw) { b.dead = 1; ok++; bump = 1; if (ok >= NEED) won = true; hud(); }
+    else if (b.y > H + R || b.x < -40 || b.x > W + 40 || b.age > 14) { b.dead = 1; lost++; hud(); }
+  }
+  balls = balls.filter(b => !b.dead);
+}
+function stroke(l, w, c, dash) {
+  g.beginPath(); l.forEach((p, i) => i ? g.lineTo(p.x, p.y) : g.moveTo(p.x, p.y));
+  g.lineWidth = w; g.strokeStyle = c; g.lineCap = g.lineJoin = 'round'; g.setLineDash(dash || []); g.stroke(); g.setLineDash([]);
+}
+const dot = (x, y, r, c) => { g.beginPath(); g.arc(x, y, r, 0, 7); g.fillStyle = c; g.fill(); };
+function render() {
+  if (!src.length) return;
+  g.clearRect(0, 0, W, H + 400);
+  const bx = X(L().bin), w = binW() / 2;
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '700 17px Geologica, sans-serif'; g.fillStyle = INK;
+  /* пунктир-подсказка, пока ничего не нарисовано */
+  if (!helped && !won && !draw) {
+    const h = route(); stroke(h, 4, INK, [1, 13]);
+    let k = (clock * .4 % 1) * (h.length - 1); const i = Math.floor(k); k -= i;
+    g.beginPath(); g.arc(h[i].x + (h[i + 1].x - h[i].x) * k, h[i].y + (h[i + 1].y - h[i].y) * k, 10, 0, 7); g.lineWidth = 3; g.strokeStyle = INK; g.stroke();
+  }
+  for (const l of draw ? [...lines, draw] : lines) stroke(l, 7, INK);
+  if (L().wall) {
+    const x = X(L().wall[0]), y = Y(L().wall[1]); stroke([{ x, y }, { x, y: H + 10 }], 16, INK);
+    g.save(); g.translate(x + 24, (y + H) / 2); g.rotate(-Math.PI / 2); g.fillText(L().block, 0, 0); g.restore();
+  }
+  if (L().spin) { const c = pt(L().spin); stroke(spinner(), 16, INK); g.fillText(L().block, c.x, c.y - barR() - 18); dot(c.x, c.y, 4, HOT); }
+  /* глаза буквы ë: вырастают заново после падения */
+  for (const p of src) { const k = Math.min(1, Math.max(0, (clock - p.at - .25) / .45)); const q = k < 1 ? k * (1.6 - .6 * k) : 1; dot(p.x, p.y, R * q, '#fff'); }
+  for (const b of balls) dot(b.x, b.y, R, '#fff');
+  /* приёмник */
+  const o = Math.sin(bump * Math.PI) * 5, c = won ? '#fff' : INK;
+  g.fillStyle = c; g.fillRect(bx - w - 3.5, H - 36 + o, w * 2 + 7, 60);
+  for (const [a, b] of walls()) stroke([{ x: a.x, y: a.y + o }, b], 7, c);
+  g.fillStyle = won ? INK : '#fff'; g.fillText(L().to, bx, H - 17 + o);
+}
+let last = 0, workSeen = false;
+function frame(t) {
+  const dt = Math.min(.04, (t - last) / 1000 || 0); last = t;
+  if (seen) { if (running) for (let i = 0; i < 5; i++) step(dt / 5); render(); }
+  if (workSeen && !calm) roll(dt);
+  requestAnimationFrame(frame);
+}
+const at = e => { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+cv.onpointerdown = e => { if (e.button) return; try { cv.setPointerCapture(e.pointerId); } catch {} draw = [at(e)]; running = true; };
+cv.onpointermove = e => { if (!draw) return; const p = at(e), q = draw.at(-1); if (Math.hypot(p.x - q.x, p.y - q.y) > 9) draw.push(p); };
+cv.onpointerup = () => { if (draw && draw.length > 2) { lines.push(draw); helped = true; if (lines.length > 6) lines.shift(); } draw = null; };
+cv.onpointercancel = () => { draw = null; };
+$('wipe').onclick = () => { lines = []; helped = false; };
+$('solve').onclick = () => {
+  running = true;
+  if (won && lv < 2) return level(lv + 1);
+  if (won) return $('ask').scrollIntoView();
+  lines = [...(L().start ? [L().start.map(pt)] : []), route()]; helped = true; balls = [];
+};
+$('sound').onclick = () => {
+  if (audio) { audio.close(); audio = null; } else { try { audio = new AudioContext(); } catch { return; } }
+  put('sound', audio ? 'Без звука' : 'Звук'); $('sound').setAttribute('aria-pressed', !!audio);
+};
+let played = false;
+const vis = new IntersectionObserver(es => es.forEach(e => {
+  if (e.target === hero) seen = e.isIntersecting;
+  else if (e.target === $('stage')) workSeen = e.isIntersecting;
+  else if (e.isIntersecting && !played) { played = true; demo(0); }
+}), { threshold: .05 });
+vis.observe(hero); vis.observe($('stage')); vis.observe($('ways'));
+size(); level(0);
+const ro = new ResizeObserver(size); ro.observe(hero); ro.observe(document.querySelector('.hud'));
+document.fonts?.ready.then(() => { size(); if (!helped) level(lv); });
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
