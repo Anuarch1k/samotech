@@ -131,7 +131,11 @@ input[type=range]::-moz-range-thumb{width:32px;height:32px;border-radius:50%;bac
 .stairs>div:nth-child(2){margin-top:70px}.stairs>div:nth-child(3){margin-top:140px}.stairs>div:nth-child(4){margin-top:210px}
 .stairs h3{font-size:clamp(22px,2.2vw,30px)}
 .stairs p{margin-top:12px}
-.stairs>i{position:absolute;left:0;top:0;width:44px;height:44px;border-radius:50%;background:var(--dot)}
+.stairs>i{position:absolute;left:0;top:0;width:44px;height:44px;border-radius:50%;background:var(--dot);opacity:0;pointer-events:none}
+/* первая ступень начинается за краем экрана, упавший шарик прячет граница секции */
+#steps{overflow:clip}
+.stairs>div{position:relative}
+.stairs>div:first-child::before{content:"";position:absolute;right:100%;top:-5px;width:100vw;height:5px;background:var(--fg)}
 
 /* заявка */
 .form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,80px)}
@@ -156,10 +160,11 @@ footer div{font-size:19.5vw;font-weight:800;letter-spacing:-.05em;line-height:1;
   .work,.demo,.calc,.pick,.form{grid-template-columns:minmax(0,1fr)}
   .stage{padding:18px 0 34px}
   .sheet{min-height:0}
-  .stairs{grid-template-columns:minmax(0,1fr);gap:34px;margin-top:44px}
-  .stairs>div:nth-child(n){margin-top:0}
-  .stairs>div:nth-child(2){margin-left:7%}.stairs>div:nth-child(3){margin-left:14%}.stairs>div:nth-child(4){margin-left:21%}
-  .stairs>i{display:none}
+  /* зигзаг: шарик падает то справа, то слева от текста */
+  .stairs{grid-template-columns:minmax(0,1fr);gap:46px;margin-top:64px}
+  .stairs>div:nth-child(n){margin:0 46px 0 0;padding-right:0}
+  .stairs>div:nth-child(2n){margin:0 0 0 46px}
+  .stairs>i{width:30px;height:30px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -489,17 +494,44 @@ $('copy').onclick = async () => {
   catch { getSelection().selectAllChildren($('brief')); $('sendnote').textContent = 'Текст выделен, скопируйте его.'; }
 };
 
-/* ---------- шарик на лестнице ---------- */
-function hop() {
-  const box = $('stairs'), r = box.getBoundingClientRect(), st = [...box.children].slice(0, 4);
-  const p = Math.max(0, Math.min(1, (innerHeight * .8 - r.top) / (innerHeight * .75)));
-  const t = calm ? 3 : p * 3, i = Math.min(2, Math.floor(t)), f = t - i;
-  const a = st[i], b = st[i + 1], u = Math.max(0, (f - .45) / .55);
-  const x = a.offsetLeft + (b.offsetLeft - a.offsetLeft) * f + 10;
-  const y = a.offsetTop + (b.offsetTop - a.offsetTop) * u * u - Math.sin(u * Math.PI) * 26 - 44;
-  $('hop').style.transform = `translate(${x}px,${y}px)`;
+/* ---------- шарик на лестнице: путь просчитан физикой, прокрутка двигает шарик по нему ---------- */
+const stairs = $('stairs'), stepEls = [...stairs.querySelectorAll('div')], hopEl = $('hop');
+let hopPath = [], hopAt = 0, hopKey = '';
+function hopBuild() {
+  const r = hopEl.offsetWidth / 2, th = 2.5, zig = narrow.matches, box = stairs.getBoundingClientRect();
+  const floor = $('steps').getBoundingClientRect().bottom - box.top + r, speed = zig ? 170 : 250, t = 1 / 300;
+  const plat = stepEls.map((e, k) => ({ a: k ? e.offsetLeft : -box.left - 200, b: e.offsetLeft + e.offsetWidth, y: e.offsetTop + th, dir: zig && k % 2 ? -1 : 1 }));
+  let x = -box.left - r, y = plat[0].y - th - r, vx = speed, vy = 0;
+  hopPath = [];
+  for (let n = 0; n < 9000 && y < floor; n++) {
+    if (n % 3 === 0) hopPath.push([x - r, y - r]);
+    vy += 1500 * t; x += vx * t; y += vy * t;
+    if (zig && y < plat[3].y) {   // телефон: в полёте почти отвесно, от краёв экрана отскакивает
+      vx += (55 * Math.sign(vx) - vx) * t * 12;
+      if (x > plat[1].b - 6) { x = plat[1].b - 6; vx = -Math.abs(vx) * .3; }
+      if (y > plat[1].y && x < plat[2].a + 6) { x = plat[2].a + 6; vx = Math.abs(vx) * .3; }
+    }
+    for (const p of plat) {
+      const nx = x - Math.max(p.a, Math.min(p.b, x)), ny = y - p.y, d = Math.hypot(nx, ny) || .01;
+      if (d >= r + th) continue;
+      const ux = nx / d, uy = ny / d, v = vx * ux + vy * uy;
+      x += ux * (r + th - d); y += uy * (r + th - d);
+      if (v < 0) { const e = v < -120 ? 1.45 : 1; vx -= e * v * ux; vy -= e * v * uy; }
+      if (uy < -.9) vx += (p.dir * speed - vx) * Math.min(1, t * (zig ? 60 : 7));   // катится в сторону своей ступени
+    }
+  }
 }
-addEventListener('scroll', hop, { passive: true });
+function hop(dt) {
+  const key = innerWidth + '/' + stairs.offsetHeight;
+  if (key !== hopKey) { hopKey = key; hopBuild(); }
+  const top = stairs.getBoundingClientRect().top, from = innerHeight * .85, to = Math.min(innerHeight * .1, innerHeight * .65 - stairs.offsetHeight);
+  const goal = calm ? .5 : Math.max(0, Math.min(1, (from - top) / (from - to)));
+  hopAt += (goal - hopAt) * Math.min(1, dt * 9);   // при резкой прокрутке догоняет по пути, а не прыгает
+  if (Math.abs(goal - hopAt) < .0005) hopAt = goal;
+  const [x, y] = hopPath[Math.round(hopAt * (hopPath.length - 1))];
+  hopEl.style.opacity = hopAt < .995 ? 1 : 0;
+  hopEl.style.transform = `translate(${x}px,${y}px)`;
+}
 
 /* ---------- игра: глаза буквы ë падают шариками ---------- */
 const cv = $('game'), g = cv.getContext('2d'), hero = $('top');
@@ -539,7 +571,7 @@ function size() {
   if (W && (w !== W || h !== H || t !== T)) for (const l of lines) for (const p of l) { p.x *= w / W; p.y = t + (p.y - T) / (H - T) * (h - t); }
   W = w; H = h; T = t;
   cv.width = r.width * d; cv.height = r.height * d; g.setTransform(d, 0, 0, d, 0, 0);
-  hop(); render();
+  render();
 }
 function level(n) {
   lv = n; balls = []; ok = lost = 0; won = false; spawn = .3; helped = false;
@@ -627,11 +659,12 @@ function render() {
   for (const [a, b] of walls()) stroke([{ x: a.x, y: a.y + o }, b], 7, c);
   g.fillStyle = won ? INK : '#fff'; g.fillText(L().to, bx, H - 17 + o);
 }
-let last = 0, workSeen = false;
+let last = 0, workSeen = false, stairsSeen = false;
 function frame(t) {
   const dt = Math.min(.04, (t - last) / 1000 || 0); last = t;
   if (seen) { if (running) for (let i = 0; i < 5; i++) step(dt / 5); render(); }
   if (workSeen && !calm) roll(dt);
+  if (stairsSeen) hop(dt);
   requestAnimationFrame(frame);
 }
 const at = e => { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
@@ -654,9 +687,10 @@ let played = false;
 const vis = new IntersectionObserver(es => es.forEach(e => {
   if (e.target === hero) seen = e.isIntersecting;
   else if (e.target === $('stage')) workSeen = e.isIntersecting;
+  else if (e.target === stairs) stairsSeen = e.isIntersecting;
   else if (e.isIntersecting && !played) { played = true; demo(0); }
 }), { threshold: .05 });
-vis.observe(hero); vis.observe($('stage')); vis.observe($('ways'));
+vis.observe(hero); vis.observe($('stage')); vis.observe($('ways')); vis.observe(stairs);
 size(); level(0);
 const ro = new ResizeObserver(size); ro.observe(hero); ro.observe(document.querySelector('.hud'));
 document.fonts?.ready.then(() => { size(); if (!helped) level(lv); });
