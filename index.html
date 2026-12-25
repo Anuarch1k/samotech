@@ -109,6 +109,8 @@ input[type=range]::-moz-range-thumb{width:32px;height:32px;border-radius:50%;bac
 .dots{display:grid;grid-template-columns:repeat(auto-fill,minmax(18px,1fr));gap:6px}
 .dots i{aspect-ratio:1;border-radius:50%;background:var(--ink);opacity:.2;transform:scale(.3);transition:background-color .2s,transform .25s,opacity .2s}
 .dots i.on{background:var(--hot);opacity:1;transform:none}
+@media (max-width:860px){.dots i:not(.on){display:none}}
+@media (max-width:560px){.dots{grid-template-columns:repeat(var(--cols,14),minmax(0,1fr));gap:5px}}
 .note{font-size:15px;margin-top:16px}
 
 /* услуги: шарик катится по строке */
@@ -475,6 +477,7 @@ function update() {
   $('sumt').textContent = plural(h, 'час', 'часа', 'часов') + ' в месяц';
   $('days').textContent = 'Рабочих дней по восемь часов: ' + (h / 8).toLocaleString('ru', { maximumFractionDigits: 1 });
   dots.forEach((d, i) => d.classList.toggle('on', i < h));
+  $('dots').style.setProperty('--cols', Math.max(14, Math.ceil(Math.sqrt(h * 1.2))));   // телефон: чем больше часов, тем мельче шарики
   const s = boxes.filter(b => b.checked).map(b => b.value);
   const out = ['Здравствуйте!', 'Что нужно: ' + (s.length ? s.join(', ') : 'пока не знаю, нужен совет')];
   if (touched) out.push(`Сейчас уходит: ${h} ч в месяц (${ops} × ${mins} мин в день)`);
